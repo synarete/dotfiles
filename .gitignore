@@ -16,3 +16,6 @@ Makefile.in
 /.sconsign.dblite
 /build
 /_build
+
+# LLM
+/.scratch
