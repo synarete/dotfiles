@@ -1,0 +1,28 @@
+# mbsync (isync) config for Gmail -- used by mu4e (`mbsync -a`)
+
+IMAPAccount gmail
+Host imap.gmail.com
+Port 993
+User synarete@gmail.com
+PassCmd "cat ~/.config/mbsync/gmail.pass"
+TLSType IMAPS
+CertificateFile /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+AuthMechs LOGIN
+
+IMAPStore gmail-remote
+Account gmail
+
+MaildirStore gmail-local
+Path ~/Mail/
+Inbox ~/Mail/INBOX
+SubFolders Verbatim
+
+Channel gmail
+Far :gmail-remote:
+Near :gmail-local:
+# Skip Gmail's virtual folders: they duplicate every message
+Patterns * !"[Gmail]/All Mail" !"[Gmail]/Important" !"[Gmail]/Starred"
+Create Near
+Expunge Both
+SyncState *
+CopyArrivalDate yes
