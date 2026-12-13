@@ -15,4 +15,4 @@ if [[ -n "${TMUX}" ]]; then
                         (xterm--init-modify-other-keys))")
 fi
 
-emacs-nw --no-splash --no-site-file "${EMNW_ARGS[@]}" "$@"
+exec emacs-nw --no-splash --no-site-file "${EMNW_ARGS[@]}" "$@"
