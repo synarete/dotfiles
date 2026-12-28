@@ -6,13 +6,4 @@ export COLORTERM=truecolor
 export TERM=xterm-256color
 export ESHELL="/bin/bash"
 command -v emacs-nw >/dev/null || { echo "emacs-nw is missing" >&2; exit 1; }
-
-# Under tmux, Emacs can't detect xterm's modifyOtherKeys support, so ask
-# for it explicitly; tmux (extended-keys on) then passes C-; C-RET etc.
-EMNW_ARGS=()
-if [[ -n "${TMUX}" ]]; then
-  EMNW_ARGS+=(--eval "(when (fboundp 'xterm--init-modify-other-keys)
-                        (xterm--init-modify-other-keys))")
-fi
-
-exec emacs-nw --no-splash --no-site-file "${EMNW_ARGS[@]}" "$@"
+exec emacs-nw --no-splash --no-site-file "$@"
